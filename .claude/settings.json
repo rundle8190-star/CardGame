@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "G=\"C:/Users/Rundle/.local/bin/graphify.EXE\"; [ -x \"$G\" ] || G=$(command -v graphify) || exit 0; \"$G\" hook-guard search",
+            "command": "G=\"C:/Users/Rundle/.local/bin/graphify.EXE\"; [ -x \"$G\" ] || G=$(command -v graphify) || exit 0; GRAPHIFY_HOOK_STRICT=1 \"$G\" hook-guard search",
             "timeout": 10
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "G=\"C:/Users/Rundle/.local/bin/graphify.EXE\"; [ -x \"$G\" ] || G=$(command -v graphify) || exit 0; \"$G\" hook-guard read",
+            "command": "G=\"C:/Users/Rundle/.local/bin/graphify.EXE\"; [ -x \"$G\" ] || G=$(command -v graphify) || exit 0; GRAPHIFY_HOOK_STRICT=1 \"$G\" hook-guard read",
             "timeout": 10
           }
         ]
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; command -v graphify >/dev/null 2>&1 || pip install -q graphifyy >/dev/null 2>&1; graphify hook install >/dev/null 2>&1; exit 0",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; command -v graphify >/dev/null 2>&1 || pip install -q graphifyy >/dev/null 2>&1; cd \"${CLAUDE_PROJECT_DIR:-.}\" || exit 0; [ -f graphify-out/graph.json ] || graphify update . >/dev/null 2>&1; graphify hook install >/dev/null 2>&1; exit 0",
             "timeout": 120
           }
         ]
